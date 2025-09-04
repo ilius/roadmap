@@ -16,7 +16,7 @@
 
 - Use `$XDG_CACHE_HOME/pyglossary` (if `XDG_CACHE_HOME` is set) as cache dir on Linux/BSD (`core.py`)
 
-- Require Python 3.11 or later
+- Require Python 3.12 or later
 
 - Switch to `toml` for config file (use `tomllib` from standard lib)
 
@@ -36,7 +36,9 @@
 
 - Kobo Writer: create zip file automatically (in place of the folder, without giving `.zip` extension)
 
-- AppleDict writer: rename option `indexes` to `index_lang`
+- AppleDict writer: rename option `indexes` to `index_lang` (breaking change)
+
+- Rename all `word_title` options to `term_title` (breaking change)
 
 - `GlossaryInfo`: add `__getattr__` and `__setattr__` methods
 
