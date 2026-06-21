@@ -2,6 +2,23 @@
 
 ## PyGlossary 6.0 (2026 or 2027)
 
+- Create a new repo
+  - Discard the history before `3.0.0`
+    - Create an empty/initial branch named `main` in current repo
+    - `git checkout -- 3.0.0`
+    - Review file paths and large files
+    - `git commit -m "version 3.0.0"`
+  - Summerize the history between `3.0.0` and `4.0.0`
+    - Each tag becomes a commit
+    - Commit messages:
+      - `version 3.0.1`
+      - `version 3.0.2`
+      - Etc
+  - Move this `main` branch into a new repo
+  - Rename and archive existing repo
+  - Push the new repo
+  - Move discussions and issues?
+
 - Drop all deprecated API:
 
   - Remove `glossary.py` and `tests/deprecated/`
