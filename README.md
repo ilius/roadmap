@@ -16,8 +16,6 @@
 
 - Use `$XDG_CACHE_HOME/pyglossary` (if `XDG_CACHE_HOME` is set) as cache dir on Linux/BSD (`core.py`)
 
-- Require Python 3.12 or later
-
 - Switch to `toml` for config file (use `tomllib` from standard lib)
 
 - Config: replace `skip_resources` with `resources`:
@@ -32,6 +30,8 @@
   - `color.cmd.error` -> `cmd.color.error`
   - `color.cmd.warning` -> `cmd.color.warning`
 
+- Config: replace `unescape_word_links` with `unescape_term_links`
+
 - Aard2 Writer: remove `.slob` file (if exists) before write (to avoid error).
 
 - Kobo Writer: create zip file automatically (in place of the folder, without giving `.zip` extension)
@@ -39,6 +39,9 @@
 - AppleDict writer: rename option `indexes` to `index_lang` (breaking change)
 
 - Rename all `word_title` options to `term_title` (breaking change)
+
+- Replace all `hf.element("font", ...)` with `hf.element("span", ...)`
+  Unless it's already in a `<div>`
 
 - `GlossaryInfo`: add `__getattr__` and `__setattr__` methods
 
@@ -64,7 +67,7 @@
     - `MemoryLoadedGlossary`
     - `SQLiteLoadedGlossary`
 
-## StarCalendar 4.0 (2025 or 2026)
+## StarCalendar 4.0 (2026)
 
 - Rename `scal3` package to `scal4`
 
@@ -127,11 +130,10 @@
 
 - Rename `pixmaps` directory to `images`
 
-## AyanDict v3.0 (2025 or 2026)
+## AyanDict v3.0 (2026)
 
-- Migrate to [miqt](https://github.com/mappu/miqt) and Qt6 (ready)
-  - Need Github action for building for Mac OS (ARM)
-  - Need Github action for building for Windows (AMD64 and ARM)
+- Github action for building for Windows (AMD64 and ARM)
+
 
 ## `starcal-server`
 
