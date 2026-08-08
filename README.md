@@ -2,32 +2,22 @@
 
 ## PyGlossary 6.0 (2026 or 2027)
 
-- Create a new repo
-  - Discard the history before `3.0.0`
-    - Create an empty/initial branch named `main` in current repo
-    - `git checkout -- 3.0.0`
-    - Review file paths and large files
-    - `git commit -m "version 3.0.0"`
-  - Summerize the history between `3.0.0` and `4.0.0`
-    - Each tag becomes a commit
-    - Commit messages:
-      - `version 3.0.1`
-      - `version 3.0.2`
-      - Etc
-  - Move this `main` branch into a new repo
-  - Rename and archive existing repo
-  - Push the new repo
-  - Move discussions and issues?
-
 - Drop all deprecated API:
 
-  - Remove `glossary.py` and `tests/deprecated/`
+  - Remove `glossary_v1.py`, `tests/deprecated/`, `scripts/test-deprecated.sh`
+
+    - Change `glossary.py`: replace `glossary_v1` with `glossary_v2`
     - `pyglossary.Glossary` will become `glossary_v2.Glossary`
-  - Add `info: dict[str, Any] | None = None` argument to `Glossary()`
-  - Support for `format` variable in plugins:
+
+  - Search `DeprecationWarning` and remove all these API
+
+    - `info: dict[str, Any] | None = None` argument to `Glossary()`
+    - `Glossary`: `format` arguments to `directRead` and `write` methods
+      - Users must rename it to `formatName`
+
+  - Drop support for `format` variable in plugins:
+
     - Users must rename it to `name`
-  - `Glossary`: `format` arguments to `read`, `directRead` and `write` methods are deprecated
-    - Users must rename it to `formatName`
 
 - Switch to `$XDG_CONFIG_HOME/pyglossary` as config dir on Linux/BSD (`core.py`)
 
@@ -47,7 +37,7 @@
   - `color.cmd.error` -> `cmd.color.error`
   - `color.cmd.warning` -> `cmd.color.warning`
 
-- Config: replace `unescape_word_links` with `unescape_term_links`
+- Search and replace `unescape_word_links` with `unescape_term_links`
 
 - Aard2 Writer: remove `.slob` file (if exists) before write (to avoid error).
 
@@ -59,6 +49,10 @@
 
 - Replace all `hf.element("font", ...)` with `hf.element("span", ...)`
   Unless it's already in a `<div>`
+
+## PyGlossary 6.1
+
+**Branch: `v6.1`**
 
 - `GlossaryInfo`: add `__getattr__` and `__setattr__` methods
 
@@ -83,6 +77,25 @@
     - `GlossaryCreator`
     - `MemoryLoadedGlossary`
     - `SQLiteLoadedGlossary`
+
+## PyGlossary 7.0
+
+- Create a new repo
+  - Discard the history before `3.0.0`
+    - Create an empty/initial branch named `main` in current repo
+    - `git checkout -- 3.0.0`
+    - Review file paths and large files
+    - `git commit -m "version 3.0.0"`
+  - Summerize the history between `3.0.0` and `4.0.0`
+    - Each tag becomes a commit
+    - Commit messages:
+      - `version 3.0.1`
+      - `version 3.0.2`
+      - Etc
+  - Move this `main` branch into a new repo
+  - Rename and archive existing repo
+  - Push the new repo
+  - Move discussions and issues?
 
 ## StarCalendar 4.0 (2026)
 
@@ -150,7 +163,6 @@
 ## AyanDict v3.0 (2026)
 
 - Github action for building for Windows (AMD64 and ARM)
-
 
 ## `starcal-server`
 
