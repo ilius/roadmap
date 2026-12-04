@@ -9,21 +9,22 @@
     - Change `glossary.py`: replace `glossary_v1` with `glossary_v2`
     - `pyglossary.Glossary` will become `glossary_v2.Glossary`
 
-  - Search `DeprecationWarning` and remove all these API
+  - Search `DeprecationWarning` and remove all these API, including:
 
     - `info: dict[str, Any] | None = None` argument to `Glossary()`
     - `Glossary`: `format` arguments to `directRead` and `write` methods
       - Users must rename it to `formatName`
 
-  - Drop support for `format` variable in plugins:
-
-    - Users must rename it to `name`
+    - `plugin_prop.py`: Drop support for `format` variable in plugins:
+      - Users must rename it to `name`
 
 - Switch to `$XDG_CONFIG_HOME/pyglossary` as config dir on Linux/BSD (`core.py`)
 
 - Use `$XDG_CACHE_HOME/pyglossary` (if `XDG_CACHE_HOME` is set) as cache dir on Linux/BSD (`core.py`)
 
 - Switch to `toml` for config file (use `tomllib` from standard lib)
+
+- Config: remove `enable_alts`, `--alts` and `--no-alts` (legacy feature)
 
 - Config: replace `skip_resources` with `resources`:
 
@@ -37,6 +38,8 @@
   - `color.cmd.error` -> `cmd.color.error`
   - `color.cmd.warning` -> `cmd.color.warning`
 
+- Switch from `bword://` to `entry://`, see [entry-links.md](https://github.com/ilius/pyglossary/blob/dev/doc/dev/entry-links.md)
+
 - Search and replace `unescape_word_links` with `unescape_term_links`
 
 - Aard2 Writer: remove `.slob` file (if exists) before write (to avoid error).
@@ -49,6 +52,8 @@
 
 - Replace all `hf.element("font", ...)` with `hf.element("span", ...)`
   Unless it's already in a `<div>`
+
+- AppleDict: rename `xsl` option to `xsl_path`
 
 ## PyGlossary 6.1
 
@@ -158,7 +163,6 @@
 
   - Export all event groups, accounts and trash to JSON file, then import them to starcal4
 
-- Rename `pixmaps` directory to `images`
 
 ## AyanDict v3.0 (2026)
 
