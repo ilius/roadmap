@@ -40,6 +40,14 @@
 
 - Switch from `bword://` to `entry://`, see [entry-links.md](https://github.com/ilius/pyglossary/blob/dev/doc/dev/entry-links.md)
 
+- Changes in `info_writer.py`
+  - Rename `word_count` to `entry_count`
+  - Rename `bword_count` to `entry_link_count`
+
+- Remove `SkipEntriesWithDuplicateHeadword` class and `skip_duplicate_headword` config
+	Instruct users to use `prevent_duplicate_terms` config instead.
+	It was originally added per request of issue [#365](https://github.com/ilius/pyglossary/issues/365), and was released in version 4.6.0.
+
 - Search and replace `unescape_word_links` with `unescape_term_links`
 
 - Aard2 Writer: remove `.slob` file (if exists) before write (to avoid error).
