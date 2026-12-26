@@ -110,7 +110,7 @@
   - Push the new repo
   - Move discussions and issues?
 
-## StarCalendar 4.0 (2026)
+## StarCalendar 4.0 (2027)
 
 - Rename `scal3` package to `scal4`
 
@@ -170,11 +170,6 @@
 - Script to migrate from `~/.starcal3` to `~/.starcal4`
 
   - Export all event groups, accounts and trash to JSON file, then import them to starcal4
-
-
-## AyanDict v3.0 (2026)
-
-- Github action for building for Windows (AMD64 and ARM)
 
 ## `starcal-server`
 
